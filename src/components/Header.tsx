@@ -37,7 +37,7 @@ export function Header({ pathname = '/' }: { pathname?: string }) {
 
   return <header className="site-header">
     <div className="sidebar-inner">
-      <a href={sitePath('/')} className="wordmark" aria-label={`${site.name}, home`}>ac</a>
+      <a href={sitePath('/')} className="wordmark" aria-label={`ac — ${site.name}, home`}>ac</a>
       <nav id="navigation" aria-label="Main navigation" className="navigation">
         {navigation.map(({ label, href }) => <a key={label} href={sitePath(href)} aria-current={(label === 'Contact' ? contactActive : label === 'Home' ? pathname === '/' && !contactActive : href === pathname || href === '/projects' && pathname.startsWith('/projects/')) ? 'page' : undefined} title={label}>
           <Icon name={navIcons[label]} /><span className="nav-label">{label}</span>

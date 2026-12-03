@@ -92,7 +92,7 @@ export function ProjectGallery({ images, captions = [], title }: { images: strin
       {images.map((src, index) => <div className="carousel-slide" key={src} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${images.length}`}><GalleryImage src={src} caption={caption(index)} /></div>)}
     </div>
     <div ref={thumbnails} className="carousel-thumbnails" role="group" aria-label="Choose an image">{images.map((src, index) => <button type="button" key={src} className="carousel-thumbnail" aria-label={`Show image ${index + 1}: ${caption(index)}`} aria-current={active === index ? 'true' : undefined} aria-controls={id} onClick={() => select(index)}>
-      <img src={sitePath(src)} alt="" loading="lazy" draggable={false} /><span>{String(index + 1).padStart(2, '0')}</span>
+      <img src={sitePath(src)} alt="" loading="lazy" draggable={false} /><span>{index + 1}</span>
     </button>)}</div>
   </div>
 }

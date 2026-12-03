@@ -7,7 +7,6 @@ import { CvButton } from '../components/CvButton'
 import { ProfilePhoto } from '../components/ProfilePhoto'
 import { SectionHeading } from '../components/SectionHeading'
 import { InteractionTesting } from '../components/InteractionTesting'
-import { FrontendProjectWork } from '../components/FrontendProjectWork'
 
 const sections = [
   { id: 'profile', label: 'Profile' }, { id: 'experience', label: 'Experience' },
@@ -19,7 +18,7 @@ export function AboutPage() {
   return <>
     <header className="container page-heading"><p className="eyebrow">ABOUT / WEB CV</p><h1>Profile &amp; experience</h1><p>{profile.role} · {profile.primaryStack} · Computer Engineering Student · Portugal</p><div className="section-action"><CvButton /></div></header>
     <div className="contextual-page"><PageSectionNav sections={sections} /><div className="contextual-content">
-    <section id="profile" tabIndex={-1} className="section container web-profile"><div><SectionHeading number="01" label="Profile" title="André Costa" /><p className="section-description">{profile.background}</p><p className="section-description">{profile.summary}</p><FrontendProjectWork /></div><ProfilePhoto /></section>
+    <section id="profile" tabIndex={-1} className="section container web-profile"><div><SectionHeading number="01" label="Profile" title="André Costa" /><p className="section-description">{profile.background}</p><p className="section-description">{profile.summary}</p></div><ProfilePhoto /></section>
     <Experience full />
     <section id="education" tabIndex={-1} className="section container"><SectionHeading number="03" label="Education" title="Education" /><div className="education-grid">{profile.education.map(item => <article className="education-card" data-reveal key={item.institution}><p className="eyebrow">{item.period || 'Secondary education'}</p><h3>{item.institution}</h3><p>{item.qualification}</p>{item.detail && <p className="muted">{item.detail}</p>}</article>)}</div></section>
     <Skills />

@@ -7,7 +7,10 @@ const output = resolve('dist')
 const serverOutput = resolve('node_modules/.cache/portfolio-prerender')
 await build({ build: { ssr: 'src/entry-server.tsx', outDir: serverOutput, emptyOutDir: true, copyPublicDir: false } })
 const { render, pagePaths, metadataTags, publicUrl, site } = await import(pathToFileURL(resolve(serverOutput, 'entry-server.js')).href)
-if (site.url && !/^https?:\/\//.test(site.url)) throw new Error('site.url / VITE_SITE_URL must be an absolute HTTP(S) URL.')
+const productionUrl = new URL(site.url)
+if (productionUrl.protocol !== 'https:' || productionUrl.username || productionUrl.password || productionUrl.search || productionUrl.hash || /^(localhost|127\..*|\[::1\]|0\.0\.0\.0)$|(^|\.)(example\.(com|org|net)|test|invalid|localhost)$/i.test(productionUrl.hostname)) {
+  throw new Error('site.url / VITE_SITE_URL must be a public HTTPS production URL without credentials, query or fragment.')
+}
 const template = await readFile(resolve(output, 'index.html'), 'utf8')
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 

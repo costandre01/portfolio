@@ -1,4 +1,5 @@
-@import "tailwindcss";
+@import "tailwindcss" source("./");
+@source "../index.html";
 
 @theme {
   --color-accent: var(--accent);
@@ -16,7 +17,7 @@
   color-scheme: dark;
 }
 html { scroll-behavior: smooth; scroll-padding-top: 110px; }
-body { margin: 0; min-width: 320px; }
+body { margin: 0; min-width: 0; }
 a { text-decoration: none; }
 button { font: inherit; }
 a, button { -webkit-tap-highlight-color: transparent; }

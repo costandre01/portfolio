@@ -10,6 +10,8 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+# Local screenshots, PDF review renders and audit reports (not site assets).
+/output/
 *.local
 
 # Editor directories and files

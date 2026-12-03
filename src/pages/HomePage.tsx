@@ -5,5 +5,5 @@ import { Contact } from '../components/Contact'
 import { KeySkills } from '../components/KeySkills'
 
 export function HomePage() {
-  return <><Hero /><div id="skills"><KeySkills /></div><Projects /><About /><Contact /></>
+  return <><Hero /><Projects /><About /><div id="skills"><KeySkills /></div><Contact /></>
 }

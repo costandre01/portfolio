@@ -5,8 +5,8 @@ export const site = {
   linkedinUrl: 'https://www.linkedin.com/in/andre-costa-/',
   linkedinLabel: 'linkedin.com/in/andre-costa',
   email: 'costandre01@gmail.com',
-  // Optional absolute public URL, e.g. set your deployed domain here for canonical URLs.
-  url: import.meta.env.VITE_SITE_URL?.trim() || '',
+  // Shared production origin for prerender, canonical, sitemap and social metadata.
+  url: (import.meta.env.VITE_SITE_URL?.trim() || 'https://andre-costa-portfolio.vercel.app').replace(/\/+$/, ''),
   photo: { url: '/images/andre-costa.webp', available: true, width: 308, height: 410 },
   cv: { url: '/cv/andre-costa-cv.pdf', available: true },
 }

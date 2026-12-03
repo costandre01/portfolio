@@ -7,7 +7,7 @@ export const pagePaths = ['/', '/about', '/projects', ...publishedProjects.filte
 
 // The deployment address can include a GitHub Pages repository subpath.
 export function publicUrl(path = '/') {
-  return site.url ? `${site.url.replace(/\/$/, '')}${path}` : ''
+  return new URL(path.replace(/^\//, ''), `${site.url}/`).href
 }
 
 export function pageMetadata(pathname: string) {
@@ -15,7 +15,7 @@ export function pageMetadata(pathname: string) {
   const metadata = pathname === '/'
     ? { title: `${site.name} | ${profile.role} · ${profile.primaryStack}`, description: profile.introduction }
     : pathname === '/about'
-      ? { title: 'André Costa | About & CV', description: 'The experience, education, technical skills and CV of André Costa, a Front-End Developer working with React and TypeScript, with a background in CNC/CAM and industry.' }
+      ? { title: 'André Costa | About & CV', description: 'Experience, education and CV of André Costa, a Software Developer working with React, TypeScript and C#/.NET, with a professional background in CNC/CAM.' }
       : pathname === '/projects'
         ? { title: 'André Costa | Software Projects', description: 'Explore Vekstoria, Deskentra, 3D Product Experience and IoT Smart Home Platform: interfaces, technical details, demos and GitHub repositories.' }
         : project
@@ -51,7 +51,7 @@ export function metadataTags(metadata: ReturnType<typeof pageMetadata>) {
 export const personData = {
   '@type': 'Person', name: site.name, jobTitle: profile.role,
   description: profile.summary, email: site.email, sameAs: [site.githubUrl, site.linkedinUrl],
-  knowsAbout: ['Software Development', 'Front-End', 'Full-Stack development', ...profile.keySkills, ...profile.ai.skills],
+  knowsAbout: ['Software Development', 'Front-End', 'Full-Stack development', ...profile.keySkills],
   affiliation: { '@type': 'CollegeOrUniversity', name: profile.education[0].institution },
   ...(site.url ? { '@id': `${publicUrl('/')}#person`, url: publicUrl('/') } : {}),
 }
